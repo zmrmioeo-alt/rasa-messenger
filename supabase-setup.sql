@@ -60,7 +60,7 @@ create policy "fa_messages_send_member" on public.fa_messages for insert to auth
  sender_id=(select auth.uid()) and exists(select 1 from public.fa_rooms r where r.id=room_id and
  (r.is_public or exists(select 1 from public.fa_room_members m where m.room_id=r.id and m.user_id=(select auth.uid()))) and
  (r.room_type<>'channel' or r.created_by=(select auth.uid()) or exists(select 1 from public.fa_room_members m where m.room_id=r.id and m.user_id=(select auth.uid()) and m.member_role in ('owner','moderator')))
-);
+));
 create policy "fa_messages_delete_own_or_admin" on public.fa_messages for delete to authenticated
  using(sender_id=(select auth.uid()) or (auth.jwt()->'app_metadata'->>'role')='admin');
 grant select on public.fa_news to anon,authenticated;
