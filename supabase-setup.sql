@@ -47,8 +47,7 @@ create policy "fa_rooms_read_public_or_member" on public.fa_rooms for select to 
 create policy "fa_rooms_create" on public.fa_rooms for insert to authenticated with check((select auth.uid())=created_by);
 create policy "fa_rooms_update_owner" on public.fa_rooms for update to authenticated using(created_by=(select auth.uid())) with check(created_by=(select auth.uid()));
 create policy "fa_rooms_delete_owner" on public.fa_rooms for delete to authenticated using(created_by=(select auth.uid()));
-create policy "fa_members_read_room" on public.fa_room_members for select to authenticated
- using(user_id=(select auth.uid()) or exists(select 1 from public.fa_room_members mine where mine.room_id=fa_room_members.room_id and mine.user_id=(select auth.uid())));
+create policy "fa_members_read_own" on public.fa_room_members for select to authenticated using(user_id=(select auth.uid()));
 create policy "fa_members_join_or_invite" on public.fa_room_members for insert to authenticated with check(
  user_id=(select auth.uid()) or exists(select 1 from public.fa_room_members own where own.room_id=fa_room_members.room_id and own.user_id=(select auth.uid()) and own.member_role in ('owner','moderator'))
 );
