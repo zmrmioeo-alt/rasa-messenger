@@ -24,6 +24,8 @@ create table if not exists public.fa_messages (
 );
 create index if not exists fa_messages_room_created_idx on public.fa_messages(room_id,created_at desc);
 create index if not exists fa_members_user_idx on public.fa_room_members(user_id);
+create index if not exists fa_messages_sender_idx on public.fa_messages(sender_id);
+create index if not exists fa_rooms_created_by_idx on public.fa_rooms(created_by);
 create table if not exists public.fa_news (
  id uuid primary key default gen_random_uuid(), title text not null, summary text, url text,
  category text not null default 'world', source text, published_at timestamptz,
@@ -35,9 +37,13 @@ alter table public.fa_room_members enable row level security;
 alter table public.fa_messages enable row level security;
 alter table public.fa_news enable row level security;
 create policy "fa_news_public_read" on public.fa_news for select to anon,authenticated using(true);
-create policy "fa_news_admin_write" on public.fa_news for all to authenticated
- using((auth.jwt()->'app_metadata'->>'role')='admin')
- with check((auth.jwt()->'app_metadata'->>'role')='admin');
+create policy "fa_news_admin_insert" on public.fa_news for insert to authenticated
+ with check(((select auth.jwt())->'app_metadata'->>'role')='admin');
+create policy "fa_news_admin_update" on public.fa_news for update to authenticated
+ using(((select auth.jwt())->'app_metadata'->>'role')='admin')
+ with check(((select auth.jwt())->'app_metadata'->>'role')='admin');
+create policy "fa_news_admin_delete" on public.fa_news for delete to authenticated
+ using(((select auth.jwt())->'app_metadata'->>'role')='admin');
 create policy "fa_profiles_read_signedin" on public.fa_profiles for select to authenticated using(true);
 create policy "fa_profiles_insert_own" on public.fa_profiles for insert to authenticated with check((select auth.uid())=id);
 create policy "fa_profiles_update_own" on public.fa_profiles for update to authenticated
@@ -49,7 +55,8 @@ create policy "fa_rooms_update_owner" on public.fa_rooms for update to authentic
 create policy "fa_rooms_delete_owner" on public.fa_rooms for delete to authenticated using(created_by=(select auth.uid()));
 create policy "fa_members_read_own" on public.fa_room_members for select to authenticated using(user_id=(select auth.uid()));
 create policy "fa_members_join_or_invite" on public.fa_room_members for insert to authenticated with check(
- user_id=(select auth.uid()) or exists(select 1 from public.fa_room_members own where own.room_id=fa_room_members.room_id and own.user_id=(select auth.uid()) and own.member_role in ('owner','moderator'))
+ (user_id=(select auth.uid()) and exists(select 1 from public.fa_rooms r where r.id=room_id and (r.is_public or r.created_by=(select auth.uid()))))
+ or exists(select 1 from public.fa_room_members own where own.room_id=fa_room_members.room_id and own.user_id=(select auth.uid()) and own.member_role in ('owner','moderator'))
 );
 create policy "fa_members_leave_or_remove" on public.fa_room_members for delete to authenticated
  using(user_id=(select auth.uid()) or exists(select 1 from public.fa_room_members own where own.room_id=fa_room_members.room_id and own.user_id=(select auth.uid()) and own.member_role='owner'));
@@ -62,7 +69,7 @@ create policy "fa_messages_send_member" on public.fa_messages for insert to auth
  (r.room_type<>'channel' or r.created_by=(select auth.uid()) or exists(select 1 from public.fa_room_members m where m.room_id=r.id and m.user_id=(select auth.uid()) and m.member_role in ('owner','moderator')))
 ));
 create policy "fa_messages_delete_own_or_admin" on public.fa_messages for delete to authenticated
- using(sender_id=(select auth.uid()) or (auth.jwt()->'app_metadata'->>'role')='admin');
+ using(sender_id=(select auth.uid()) or ((select auth.jwt())->'app_metadata'->>'role')='admin');
 grant select on public.fa_news to anon,authenticated;
 grant insert,update,delete on public.fa_news to authenticated;
 grant select,insert,update,delete on public.fa_profiles to authenticated;
