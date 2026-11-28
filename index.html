@@ -40,8 +40,51 @@ function renderMessages(a){const b=document.getElementById("messages");b.innerHT
 function appendMessage(m){const b=document.getElementById("messages");if(b.querySelector(".empty"))b.innerHTML="";b.insertAdjacentHTML("beforeend",msgHTML(m));b.scrollTop=b.scrollHeight}
 async function sendMessage(){if(!user||!currentRoom)return;const i=document.getElementById("messageInput"),body=i.value.trim();if(!body)return;i.value="";const r=await sb.from("fa_messages").insert({room_id:currentRoom,sender_id:user.id,body});if(r.error){i.value=body;alert(r.error.message)}}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function fetchJSON(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(u,{signal:c.signal,cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(t)}}
-async function loadFixtures(d){selectedDate=d||selectedDate;const date=iso(selectedDate).replaceAll("-","");document.getElementById("matchDate").textContent=faDate(selectedDate,{weekday:"long",year:"numeric",month:"long",day:"numeric"});renderDays();document.getElementById("matchList").innerHTML='<div class="empty">در حال دریافت…</div>';const filter=document.querySelector("#matchFilters .active")?.dataset.code||"all";let all=[];if(filter==="iran"||filter==="all"){try{const from=iso(selectedDate),toDate=new Date(selectedDate);toDate.setDate(toDate.getDate()+7);const to=iso(toDate),ck="fa_iran_events_"+from;let payload=null;try{const c=JSON.parse(localStorage.getItem(ck)||"null");if(c&&Date.now()-c.time<1800000)payload=c.data}catch(e){}if(!payload){payload=await fetchJSON("https://sportsevents24.com/api/v1/events?country=IR&sport_id=1&from="+from+"&to="+to+"&limit=100");localStorage.setItem(ck,JSON.stringify({time:Date.now(),data:payload}))}const rows=payload.data||[];rows.forEach(e=>{const home=e.home_team||e.homeTeam||e.team_home||e.home?.name||e.teams?.home?.name||"تیم میزبان",away=e.away_team||e.awayTeam||e.team_away||e.away?.name||e.teams?.away?.name||"تیم میهمان",kick=e.scheduled_at||e.start_time||e.event_date||e.date||e.kickoff||e.starts_at,score=e.result||e.score||{},pair=typeof score==="string"?score.match(/(\d+)\s*[-:]\s*(\d+)/):null,hs=score.home??score.home_score??e.home_score??e.homeScore??(pair?Number(pair[1]):null),as=score.away??score.away_score??e.away_score??e.awayScore??(pair?Number(pair[2]):null);let status=typeof e.status==="string"?e.status:(e.status?.description||e.status?.name||e.state||"برنامه");all.push({date:kick,status:{type:{shortDetail:status}},_league:e.tournament?.name||e.tournament_name||e.tournament||"فوتبال ایران",competitors:[{homeAway:"home",team:{displayName:home},score:hs},{homeAway:"away",team:{displayName:away},score:as}]})})}catch(e){console.warn("Iran feed unavailable",e)}}if(filter!=="iran"){const selected=filter==="all"?comps:comps.filter(x=>x[0]===filter);const batches=await Promise.all(selected.map(async c=>{try{const x=await fetchJSON("https://worldcup26.ir/get/soccer/"+c[0]+"/scoreboard?dates="+date);const rows=x.events||x.items||x;return Array.isArray(rows)?rows.map(y=>Object.assign({_league:c[1]},y)):[]}catch(e){return []}}));all=all.concat(...batches);}fixtures=all;renderFixtures()}
+async function fetchJSON(u){const c=new AbortController();let timer;try{const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{c.abort();reject(Error("مهلت دریافت اطلاعات تمام شد"))},6000)});const request=fetch(u,{signal:c.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()});return await Promise.race([request,timeout])}finally{clearTimeout(timer)}}
+async function loadFixtures(d){
+ selectedDate=d||selectedDate;
+ const date=iso(selectedDate).replaceAll("-","");
+ document.getElementById("matchDate").textContent=faDate(selectedDate,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+ renderDays();
+ document.getElementById("matchList").innerHTML='<div class="empty">در حال دریافت…</div>';
+ document.getElementById("homeMatches").innerHTML='<div class="empty">در حال دریافت مسابقات…</div>';
+ document.getElementById("syncStatus").textContent="در حال دریافت اطلاعات مسابقات…";
+ const filter=document.querySelector("#matchFilters .active")?.dataset.code||"all";
+ const iranTask=(async()=>{
+  if(filter!=="iran"&&filter!=="all")return [];
+  try{
+   const from=iso(selectedDate),toDate=new Date(selectedDate);toDate.setDate(toDate.getDate()+7);
+   const to=iso(toDate),ck="fa_iran_events_"+from;
+   let payload=null;
+   try{const c=JSON.parse(localStorage.getItem(ck)||"null");if(c&&Date.now()-c.time<1800000)payload=c.data}catch(e){}
+   if(!payload){payload=await fetchJSON("https://sportsevents24.com/api/v1/events?country=IR&sport_id=1&from="+from+"&to="+to+"&limit=100");try{localStorage.setItem(ck,JSON.stringify({time:Date.now(),data:payload}))}catch(e){}}
+   const rows=Array.isArray(payload?.data)?payload.data:[];
+   return rows.map(e=>{
+    const home=e.home_team||e.homeTeam||e.team_home||e.home?.name||e.teams?.home?.name||"تیم میزبان";
+    const away=e.away_team||e.awayTeam||e.team_away||e.away?.name||e.teams?.away?.name||"تیم میهمان";
+    const kick=e.scheduled_at||e.start_time||e.event_date||e.date||e.kickoff||e.starts_at;
+    const score=e.result||e.score||{};
+    const pair=typeof score==="string"?score.match(/(\d+)\s*[-:]\s*(\d+)/):null;
+    const hs=score.home??score.home_score??e.home_score??e.homeScore??(pair?Number(pair[1]):null);
+    const as=score.away??score.away_score??e.away_score??e.awayScore??(pair?Number(pair[2]):null);
+    const status=typeof e.status==="string"?e.status:(e.status?.description||e.status?.name||e.state||"برنامه");
+    return {date:kick,status:{type:{shortDetail:status}},_league:e.tournament?.name||e.tournament_name||e.tournament||"فوتبال ایران",competitors:[{homeAway:"home",team:{displayName:home},score:hs},{homeAway:"away",team:{displayName:away},score:as}]};
+   });
+  }catch(e){console.warn("Iran feed unavailable",e);return []}
+ })();
+ const leaguesTask=(async()=>{
+  if(filter==="iran")return [];
+  const selected=filter==="all"?comps:comps.filter(x=>x[0]===filter);
+  const batches=await Promise.all(selected.map(async c=>{
+   try{const x=await fetchJSON("https://worldcup26.ir/get/soccer/"+c[0]+"/scoreboard?dates="+date);const rows=x.events||x.items||x;return Array.isArray(rows)?rows.map(y=>Object.assign({_league:c[1]},y)):[]}
+   catch(e){console.warn("League feed unavailable: "+c[0],e);return []}
+  }));
+  return batches.flat();
+ })();
+ const [iranRows,leagueRows]=await Promise.all([iranTask,leaguesTask]);
+ fixtures=iranRows.concat(leagueRows);
+ renderFixtures();
+}
 function renderDays(){const root=document.getElementById("days");root.innerHTML="";for(let i=-2;i<5;i++){const d=new Date(selectedDate);d.setDate(d.getDate()+i);const b=document.createElement("button");b.className="day"+(i===0?" active":"");b.innerHTML=faDate(d,{weekday:"short"})+"<b>"+faDate(d,{day:"numeric"})+"</b>";b.onclick=()=>loadFixtures(d);root.append(b)}}
 function fixtureHTML(f){const c=f.competitions?.[0]?.competitors||f.competitors||[],h=c.find(x=>x.homeAway==="home")||c[0]||{},a=c.find(x=>x.homeAway==="away")||c[1]||{},st=f.status?.type?.shortDetail||f.status?.type?.description||"برنامه",time=f.date?new Date(f.date).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"}):"";return '<div class="match"><div class="team"><span class="badge">⚽</span>'+esc(h.team?.displayName||h.team?.name||h.name||"میزبان")+'</div><div><div class="score">'+(h.score??"–")+' - '+(a.score??"–")+'</div><div class="meta">'+esc(f._league||"فوتبال")+' • '+esc(/scheduled|upcoming|not started|برنامه/i.test(String(st))?time:st)+'</div></div><div class="team">'+esc(a.team?.displayName||a.team?.name||a.name||"میهمان")+'<span class="badge">⚽</span></div></div>'}
 function renderFixtures(){const t=document.getElementById("matchList");if(!fixtures.length){t.innerHTML='<div class="empty">برای این تاریخ مسابقه‌ای از لیگ‌های انتخاب‌شده دریافت نشد. این به معنی نبود قطعی مسابقه در همه رقابت‌ها نیست.</div>';document.getElementById("homeMatches").innerHTML='<div class="empty">داده مسابقات فعلاً از منبع دریافت نشد؛ دوباره تازه‌سازی کن.</div>';document.getElementById("syncStatus").textContent="منبع مسابقات پاسخ نداد";return}t.innerHTML=fixtures.map(fixtureHTML).join("");document.getElementById("homeMatches").innerHTML=fixtures.slice(0,4).map(fixtureHTML).join("");document.getElementById("syncStatus").textContent="داده دریافت شد"}
