@@ -1,0 +1,12 @@
+{
+  "name": "Football Arena | MMD",
+  "short_name": "Football Arena",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050b18",
+  "theme_color": "#07152f",
+  "description": "مرجع فوتبالی فارسی؛ اخبار، مسابقات، جدول‌ها و جامعه هواداران"
+}
