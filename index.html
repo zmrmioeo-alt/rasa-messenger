@@ -13,7 +13,7 @@
 </div><nav class="tabs"><button class="tab active" data-page="home" onclick="go('home')"><span>⌂</span>خانه</button><button class="tab" data-page="matches" onclick="go('matches')"><span>⚽</span>بازی‌ها</button><button class="tab" data-page="leagues" onclick="go('leagues')"><span>🏆</span>جدول</button><button class="tab" data-page="news" onclick="go('news')"><span>▤</span>اخبار</button><button class="tab" data-page="chat" onclick="go('chat')"><span>☏</span>چت</button><button class="tab" data-page="profile" onclick="go('profile')"><span>♙</span>پروفایل</button></nav>
 <div class="modal" id="modal"><div class="modalcard"><h3 id="modalTitle">Football Arena</h3><div id="modalBody"></div><button class="btn alt" style="width:100%;margin-top:10px" onclick="closeModal()">بستن</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const SUPABASE_URL="__SUPABASE_URL__",SUPABASE_KEY="__SUPABASE_KEY__";
+const SUPABASE_URL="https://zmuwlpacriefongfaunw.supabase.co",SUPABASE_KEY="sb_publishable_b5HzzGOE9qRCDDoCeTnOFw_ZZN_qKHe";
 const sb=(SUPABASE_URL.indexOf("https://")===0&&SUPABASE_KEY.indexOf("__")!==0)?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 let user=null,profile=null,currentRoom=null,msgChannel=null,fixtures=[],newsItems=[],selectedDate=new Date(),newsCat="all";
 const comps=[["eng.1","لیگ برتر انگلیس"],["esp.1","لالیگا"],["ger.1","بوندس‌لیگا"],["ita.1","سری آ"],["fra.1","لیگ ۱ فرانسه"],["tur.1","سوپرلیگ ترکیه"],["ksa.1","لیگ عربستان"],["usa.1","MLS"],["jpn.1","جی‌لیگ ژاپن"]];
