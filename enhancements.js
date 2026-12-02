@@ -2,8 +2,7 @@
 const FA_MEDIA_PROXY="https://api.rss2json.com/v1/api.json?rss_url=";
 const FA_VIDEO_SEARCHES=[
  {q:"football highlights goals skills",label:"گل‌ها و مهارت‌ها"},
- {q:"football funny moments fails",label:"لحظه‌های طنز و سوتی"},
- {q:"football news latest",label:"اخبار تصویری فوتبال"}
+ {q:"football funny moments fails",label:"لحظه‌های طنز و سوتی"}
 ];
 let faMediaVideos=[];
 function faExtractImage(x){if(x.image)return x.image;const html=x.content||x.description||"";const m=html.match(/<img[^>]+src=["']([^"']+)/i);return m?m[1]:""}
@@ -168,11 +167,8 @@ window.go=function(id){faOldGo(id);if(id==="games")renderGames();if(id==="news")
 (function(){
  const extraFeeds=[
   {cat:"world",label:"لیگ قهرمانان اروپا",q:"UEFA Champions League football latest news"},
-  {cat:"world",label:"لیگ برتر انگلیس",q:"Premier League football latest news"},
-  {cat:"world",label:"لالیگا",q:"La Liga football latest news"},
   {cat:"transfer",label:"بازار نقل‌وانتقالات",q:"football transfer news latest"},
-  {cat:"iran",label:"تیم ملی و فوتبال ایران",q:"تیم ملی ایران فوتبال اخبار لیگ برتر"},
-  {cat:"world",label:"فیفا و فوتبال جهان",q:"FIFA football latest news"}
+  {cat:"iran",label:"تیم ملی و فوتبال ایران",q:"تیم ملی ایران فوتبال اخبار لیگ برتر"}
  ];
  let searchText="";
  const originalRender=window.renderNews;
@@ -215,7 +211,8 @@ window.go=function(id){faOldGo(id);if(id==="games")renderGames();if(id==="news")
  const css=document.createElement("style");
  css.textContent='html[data-fa-theme="light"] .panel,html[data-fa-theme="light"] .q,html[data-fa-theme="light"] .tabs,html[data-fa-theme="light"] .modalcard,html[data-fa-theme="light"] .game-card,html[data-fa-theme="light"] .fun-card,html[data-fa-theme="light"] .media-news-card,html[data-fa-theme="light"] .media-video-card,html[data-fa-theme="light"] .room,html[data-fa-theme="light"] .match{background:#fff!important;color:#14243a!important;border-color:#c5d5e8!important}html[data-fa-theme="light"] .muted,html[data-fa-theme="light"] .hint,html[data-fa-theme="light"] .media-news-copy small,html[data-fa-theme="light"] .media-video-copy small{color:#52657e!important}html[data-fa-theme="light"] .field,html[data-fa-theme="light"] .sendrow input{background:#f5f8fc!important;color:#14243a!important;border-color:#c5d5e8!important}html[data-fa-theme="emerald"] .panel,html[data-fa-theme="emerald"] .q,html[data-fa-theme="emerald"] .game-card,html[data-fa-theme="emerald"] .fun-card{background:linear-gradient(145deg,#103526,#071b13)!important;border-color:#286b4d!important}html[data-fa-theme="crimson"] .panel,html[data-fa-theme="crimson"] .q,html[data-fa-theme="crimson"] .game-card,html[data-fa-theme="crimson"] .fun-card{background:linear-gradient(145deg,#351322,#1a0b12)!important;border-color:#73334c!important}';
  document.head.appendChild(css);
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{installSearch();setTimeout(loadExtraNews,1800)},{once:true});
- else{installSearch();setTimeout(loadExtraNews,1800)}
+ const startFeeds=()=>{installSearch();setTimeout(loadExtraNews,1800);setTimeout(()=>{if(typeof window.loadMediaVideos==="function")window.loadMediaVideos(false)},3500)};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",startFeeds,{once:true});
+ else startFeeds();
  document.addEventListener("click",e=>{if(e.target.closest("#newsFilters .chip"))setTimeout(()=>window.renderNews(),0)});
 })();
