@@ -38,6 +38,8 @@ jobs:
           Path('/tmp/football-arena-inline.js').write_text('\n'.join(p.parts), encoding='utf-8')
           PY
           node --check /tmp/football-arena-inline.js
+      - name: Validate Football Fun module
+        run: node --check fun.js
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
