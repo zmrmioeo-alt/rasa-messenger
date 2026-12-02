@@ -101,15 +101,3 @@ with check (bucket_id='fa-profile-media' and (storage.foldername(name))[1]=(sele
 drop policy if exists "fa_profile_media_delete_own" on storage.objects;
 create policy "fa_profile_media_delete_own" on storage.objects for delete to authenticated
 using (bucket_id='fa-profile-media' and (storage.foldername(name))[1]=(select auth.uid())::text);
-
-
--- Admin-only moderation access for user-submitted clips.
-drop policy if exists "admins can review clips" on public.fa_clips;
-create policy "admins can review clips"
-on public.fa_clips for select to authenticated
-using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
-drop policy if exists "admins can moderate clips" on public.fa_clips;
-create policy "admins can moderate clips"
-on public.fa_clips for update to authenticated
-using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
-with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
