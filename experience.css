@@ -1,0 +1,55 @@
+/* Football Arena — Stadium Experience */
+:root{--fa-glow:#38aaff;--fa-gold:#f5cf72}
+.hero{isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(115deg,transparent 30%,#58baff12 52%,transparent 72%);background-size:220% 100%;animation:fa-sweep 8s linear infinite}
+.fa-stadium-lights{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fa-stadium-lights:before,.fa-stadium-lights:after{content:"";position:absolute;top:-45%;width:45%;height:160%;background:linear-gradient(180deg,#b9e8ff25,transparent 72%);filter:blur(16px);transform:rotate(25deg);animation:fa-beam 7s ease-in-out infinite alternate}
+.fa-stadium-lights:before{left:8%}.fa-stadium-lights:after{right:4%;transform:rotate(-25deg);animation-delay:-3.5s}
+.fa-stadium-lines{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(90deg,transparent 0 42px,#8bd5ff0b 43px 44px),linear-gradient(0deg,#49b8ff0b,transparent 65%)}
+.fa-live-strip{display:flex;align-items:center;gap:12px;overflow:hidden;margin:13px 0 16px;padding:11px 14px;border:1px solid #2b5786;border-radius:14px;background:linear-gradient(100deg,#0b1c36,#102b50 55%,#111b3d);box-shadow:0 8px 26px #0003}
+.fa-strip-label{flex:none;color:#8fd7ff;font-size:10px;font-weight:900;letter-spacing:.5px}
+.fa-strip-track{min-width:0;overflow:hidden;flex:1}
+.fa-strip-text{display:block;white-space:nowrap;color:#d9eaff;font-size:11px;animation:fa-marquee 24s linear infinite}
+.fa-strip-track:hover .fa-strip-text{animation-play-state:paused}
+.fa-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#48e3a2;box-shadow:0 0 12px #48e3a2;animation:fa-pulse 1.7s infinite}
+.fa-daily{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;margin:0 0 20px;padding:17px 19px;overflow:hidden;border:1px solid #5b4c86;border-radius:20px;background:radial-gradient(circle at 8% 50%,#8d5cff26,transparent 38%),linear-gradient(115deg,#121d3b,#271d4b 65%,#142b4b);box-shadow:0 14px 36px #0003}
+.fa-daily:after{content:"⚽";position:absolute;left:25%;top:-34px;font-size:110px;opacity:.055;transform:rotate(-18deg);pointer-events:none}
+.fa-daily-copy{position:relative;z-index:1}.fa-daily-kicker{font-size:10px;color:#d8b8ff;font-weight:900;letter-spacing:1px}
+.fa-daily h3{margin:5px 0 4px;font-size:17px}.fa-daily p{margin:0;color:#c3cce4;font-size:11px;line-height:1.9}
+.fa-daily-action{position:relative;z-index:1;display:grid;justify-items:center;gap:7px}
+.fa-daily-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#8c5bff,#3269d8);font-size:26px;box-shadow:0 7px 22px #6035c966;animation:fa-float 3s ease-in-out infinite}
+.fa-daily-button{white-space:nowrap;padding:9px 14px;border-radius:11px;background:linear-gradient(110deg,#8c5bff,#3269d8);font-size:10px;font-weight:900;box-shadow:0 7px 20px #5939bd55}
+.fa-daily-score{font-size:10px;color:#d7caff}
+.fa-moment{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin:15px 0 20px;padding:12px 14px;border-radius:15px;background:#0b1b32;border:1px solid #23466c}
+.fa-moment-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#163a65;font-size:20px}
+.fa-moment b{display:block;font-size:11px}.fa-moment small{display:block;color:#9eb4d3;font-size:10px;margin-top:3px;line-height:1.7}
+.game-card,.fun-card,.media-news-card,.media-video-card,.q,.room,.match{will-change:transform;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.game-card:hover,.fun-card:hover,.media-news-card:hover,.media-video-card:hover,.q:hover{transform:translateY(-5px) scale(1.012);border-color:#5bb8ff;box-shadow:0 15px 32px #0005,0 0 22px #238bff19}
+.game-art{background-size:180% 180%;animation:fa-art-glow 7s ease infinite}
+.game-art span{animation:fa-icon-bob 3s ease-in-out infinite}
+.tab.active span{filter:drop-shadow(0 0 8px #48baff);animation:fa-tab-pop .35s ease}
+.btn,.chip,.ib,.fa-daily-button,.game-card{position:relative;overflow:hidden}
+.fa-ripple{position:absolute;border-radius:50%;pointer-events:none;background:#fff8;transform:scale(0);animation:fa-ripple .55s ease-out forwards}
+.fa-confetti{position:fixed;z-index:120;top:-15px;width:8px;height:13px;border-radius:2px;pointer-events:none;animation:fa-confetti-fall 1.7s ease-in forwards}
+.fa-toast{position:fixed;z-index:110;bottom:92px;left:50%;transform:translate(-50%,18px);opacity:0;padding:11px 16px;border:1px solid #4b83ba;border-radius:13px;background:#0a1a31;color:#f5f8ff;font-size:11px;box-shadow:0 12px 35px #0008;transition:.25s;pointer-events:none}
+.fa-toast.show{opacity:1;transform:translate(-50%,0)}
+.fa-answer{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px 14px;border:1px solid #31527c;border-radius:12px;background:#102344;text-align:right;font-size:12px;transition:.2s}
+.fa-answer:hover{border-color:#68c3ff;transform:translateX(-3px)}
+.fa-answer.correct{border-color:#3bd69a;background:#103c32}.fa-answer.wrong{border-color:#ff6f86;background:#421d2c}
+.fa-page-enter{animation:fa-page-in .36s ease both}
+.fa-shine{position:relative;overflow:hidden}
+.fa-shine:after{content:"";position:absolute;inset:-100% auto -100% -40%;width:28%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff20,transparent);animation:fa-shine 5s ease-in-out infinite}
+@keyframes fa-sweep{to{background-position:-220% 0}}
+@keyframes fa-beam{to{opacity:.35;transform:rotate(34deg) translateX(24px)}}
+@keyframes fa-marquee{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+@keyframes fa-pulse{50%{opacity:.4;transform:scale(.75)}}
+@keyframes fa-float{50%{transform:translateY(-7px) rotate(5deg)}}
+@keyframes fa-art-glow{50%{background-position:100% 100%}}
+@keyframes fa-icon-bob{50%{transform:translateY(-7px) rotate(-5deg)}}
+@keyframes fa-tab-pop{50%{transform:scale(1.25)}}
+@keyframes fa-ripple{to{transform:scale(4);opacity:0}}
+@keyframes fa-confetti-fall{to{transform:translate3d(var(--drift),105vh,0) rotate(720deg);opacity:0}}
+@keyframes fa-page-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes fa-shine{0%,55%{left:-40%}85%,100%{left:130%}}
+@media(max-width:600px){.fa-daily{padding:14px;gap:8px}.fa-daily h3{font-size:15px}.fa-daily p{font-size:10px}.fa-daily-icon{width:46px;height:46px}.fa-live-strip{padding:9px 11px}.fa-strip-text{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.fa-stadium-lights:before,.fa-stadium-lights:after,.fa-strip-text,.fa-daily-icon,.game-art,.game-art span,.fa-shine:after{animation:none!important}.fa-page-enter{animation:none!important}.fa-ripple,.fa-confetti{display:none!important}}
