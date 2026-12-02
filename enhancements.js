@@ -103,3 +103,61 @@ window.saveProfile=async function(){
 document.addEventListener("DOMContentLoaded",()=>{renderGames();renderProfile();loadMediaVideos(false);if(newsItems.length)renderNews();setInterval(()=>loadMediaVideos(true).catch(()=>{}),900000)});
 const faOldGo=window.go;
 window.go=function(id){faOldGo(id);if(id==="games")renderGames();if(id==="news")loadMediaVideos(false)};
+
+// ===== Football Arena stability + themes + media fallback =====
+(function(){
+ const themeDefs={
+  midnight:{label:"شب استادیوم",bg:"#050b18",panel:"#0b1830",accent:"#167dff",cyan:"#4ed8ff"},
+  emerald:{label:"سبز چمن",bg:"#06150f",panel:"#0d281d",accent:"#12a66a",cyan:"#65e6a8"},
+  crimson:{label:"قرمز هواداری",bg:"#17080d",panel:"#2a101a",accent:"#d52b54",cyan:"#ff8eaa"},
+  light:{label:"روشن",bg:"#edf3fb",panel:"#ffffff",accent:"#176bd1",cyan:"#087eaa"}
+ };
+ function applyTheme(key){
+  const t=themeDefs[key]||themeDefs.midnight,root=document.documentElement;
+  root.style.setProperty("--bg",t.bg);root.style.setProperty("--p",t.panel);
+  root.style.setProperty("--blue",t.accent);root.style.setProperty("--cyan",t.cyan);
+  root.dataset.faTheme=key;
+  document.body.style.background=key==="light"?"radial-gradient(ellipse at 75% -10%,#c9ddf7,transparent 38%),var(--bg)":"radial-gradient(ellipse at 75% -10%,#174b8c88,transparent 38%),radial-gradient(ellipse at 0 50%,#27206055,transparent 35%),var(--bg)";
+  document.body.style.color=key==="light"?"#14243a":"var(--txt)";
+  try{localStorage.setItem("fa_theme_v2",key)}catch(e){}
+ }
+ window.applyArenaTheme=applyTheme;
+ window.openArenaSettings=function(){
+  let current="midnight";try{current=localStorage.getItem("fa_theme_v2")||"midnight"}catch(e){}
+  const options=Object.entries(themeDefs).map(([k,t])=>'<button class="theme-choice '+(k===current?'selected':'')+'" onclick="applyArenaTheme(\''+k+'\');openArenaSettings()"><span class="theme-swatch theme-'+k+'"></span><b>'+t.label+'</b><span>'+(k===current?'✓ انتخاب‌شده':'انتخاب تم')+'</span></button>').join("");
+  modal("تنظیمات Football Arena",'<p class="hint">تم دلخواهت را انتخاب کن؛ انتخابت روی همین دستگاه ذخیره می‌شود.</p><div class="theme-list">'+options+'</div><div class="settings-row"><span>حالت کم‌حرکت</span><button class="chip" onclick="document.documentElement.classList.toggle(\'fa-reduced-motion\')">روشن / خاموش</button></div>');
+ };
+ const safeGames=[
+  {id:"penalty",name:"ضربه پنالتی",desc:"پنج ضربه بزن و دروازه‌بان را فریب بده.",emoji:"🥅",tag:"مهارتی"},
+  {id:"quiz",name:"فوتبال‌دان",desc:"دانشت از فوتبال را در پنج سؤال امتحان کن.",emoji:"🧠",tag:"دانشی"},
+  {id:"crossbar",name:"چالش تیرک",desc:"زمان ضربه را تنظیم کن و امتیاز بگیر.",emoji:"🎯",tag:"سرعتی"}
+ ];
+ window.renderGames=function(){
+  const root=document.getElementById("gamesGrid");if(!root)return;
+  if(root.children.length>=3)return;
+  root.innerHTML=safeGames.map(g=>'<button class="game-card" onclick="startFootballGame(\''+g.id+'\')"><div class="game-art game-'+g.id+'"><span>'+g.emoji+'</span><i>FOOTBALL ARENA</i></div><div class="game-card-copy"><div><b>'+g.name+'</b><small>'+g.desc+'</small></div><span class="game-tag">'+g.tag+'</span><span class="game-play">▶ بازی کن</span></div></button>').join("");
+ };
+ const originalAuth=window.authAction;
+ if(typeof originalAuth==="function"){
+  window.authAction=async function(mode){
+   const status=document.getElementById("authStatus");
+   if(!window.sb){if(status)status.textContent="در حال اتصال به سرویس حساب…";try{await window.initSupabase()}catch(e){}}
+   if(!window.sb){if(status)status.textContent="سرویس حساب متصل نشد. اینترنت را بررسی و صفحه را تازه‌سازی کن.";return}
+   return originalAuth(mode);
+  };
+ }
+ const originalExtract=window.faExtractImage;
+ window.faExtractImage=function(x){
+  const found=typeof originalExtract==="function"?originalExtract(x):"";
+  if(found)return found;
+  try{const id=window.faYoutubeId&&window.faYoutubeId(x.link);if(id)return "https://i.ytimg.com/vi/"+encodeURIComponent(id)+"/hqdefault.jpg"}catch(e){}
+  return "";
+ };
+ const css=document.createElement("style");
+ css.textContent=".theme-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.theme-choice{display:flex;align-items:center;gap:9px;text-align:right;padding:11px;background:#102344;border:1px solid #294469;border-radius:13px;font-size:11px}.theme-choice.selected{border-color:#58b7ff;box-shadow:0 0 0 1px #58b7ff55}.theme-choice span:last-child{margin-right:auto;color:#8fbce9;font-size:9px}.theme-swatch{width:24px;height:24px;border-radius:50%;border:2px solid #ffffff88;flex:none}.theme-midnight{background:linear-gradient(135deg,#050b18,#167dff)}.theme-emerald{background:linear-gradient(135deg,#06150f,#12a66a)}.theme-crimson{background:linear-gradient(135deg,#17080d,#d52b54)}.theme-light{background:linear-gradient(135deg,#edf3fb,#176bd1)}.settings-row{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid #294469;font-size:11px}.tabs{overflow-x:auto;justify-content:flex-start;gap:12px;scrollbar-width:none;scroll-behavior:smooth}.tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 48px}.game-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.game-card{min-height:250px}.media-news-card{min-height:100%}.fa-reduced-motion *, .fa-reduced-motion *:before,.fa-reduced-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}@media(max-width:520px){.theme-list{grid-template-columns:1fr 1fr}.tabs{gap:8px}.tab{flex-basis:44px}}";
+ document.head.appendChild(css);
+ const start=()=>{let key="midnight";try{key=localStorage.getItem("fa_theme_v2")||"midnight"}catch(e){}applyTheme(key);window.renderGames()};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+ window.addEventListener("pageshow",()=>window.renderGames());
+ document.addEventListener("click",e=>{const tab=e.target.closest(".tab");if(tab)setTimeout(()=>tab.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"}),20)});
+})();
