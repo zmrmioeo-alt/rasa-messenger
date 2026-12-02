@@ -22,14 +22,13 @@ async function loadExternalFun(force){
 function renderExternalFun(){
  const root=document.getElementById("externalFunFeed");if(!root)return;
  const rows=faExternalFunItems.filter(x=>clipCat==="all"||x.cat===clipCat);
- root.innerHTML=rows.map((x,i)=>'<article class="fun-card">'+(x.thumbnail?'<img class="fun-thumb" loading="lazy" src="'+safeUrl(x.thumbnail)+'" alt="">':'')+'<h4>'+esc(x.title)+'</h4><p>'+esc(x.label)+' • '+esc(x.source)+'</p><div class="clip-actions"><button data-fa-watch="'+i+'">▶ تماشا</button><a href="'+safeUrl(x.link)+'" target="_blank" rel="noopener">منبع اصلی ↗</a></div><div class="fun-mark"><img src="./logo.svg" alt=""> FOOTBALL ARENA • MMD</div></article>').join("")||'<div class="empty clip-empty">برای این دسته فعلاً محتوایی پیدا نشد.</div>';
- root.querySelectorAll("[data-fa-watch]").forEach(b=>b.onclick=()=>{const x=rows[Number(b.dataset.faWatch)];if(x)faOpenExternal(x.link,x.title)});
+ root.innerHTML=rows.map(x=>{const id=faYoutubeId(x.link);const player=id?'<div style="position:relative;padding-top:56.25%;background:#020712;border-radius:12px;overflow:hidden"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?rel=0" title="'+esc(x.title)+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>':(x.thumbnail?'<img class="fun-thumb" loading="lazy" src="'+safeUrl(x.thumbnail)+'" alt="">':'');return '<article class="fun-card">'+player+'<h4>'+esc(x.title)+'</h4><p>'+esc(x.label)+' • '+esc(x.source)+'</p><div class="fun-mark"><img src="./logo.svg" alt=""> FOOTBALL ARENA • MMD</div></article>'}).join("")||'<div class="empty clip-empty">برای این دسته فعلاً محتوایی پیدا نشد.</div>';
 }
 function renderFunArchive(){
  const root=document.getElementById("funArchiveFeed");if(!root)return;
  const items=Array.isArray(window.FA_FUN_ARCHIVE)?window.FA_FUN_ARCHIVE:[];
  const rows=items.filter(x=>clipCat==="all"||x.cat===clipCat);
- root.innerHTML=rows.map(x=>'<article class="fun-card">'+(x.image?'<img class="fun-thumb" loading="lazy" src="'+safeUrl(x.image)+'" alt="">':'')+'<h4>'+esc(x.title||"محتوای فوتبالی")+'</h4><p>'+esc(x.description||"منتخب اختصاصی Football Arena")+'</p><div class="clip-actions"><a href="'+safeUrl(x.link||"#")+'" target="_blank" rel="noopener">مشاهده محتوا ↗</a></div><div class="fun-mark"><img src="./logo.svg" alt=""> آرشیو اختصاصی MMD</div></article>').join("")||'<div class="empty clip-empty">آرشیو اختصاصی هنوز خالی است؛ محتواهای منتخب را به فایل fun-archive.js اضافه می‌کنیم.</div>';
+ root.innerHTML=rows.map(x=>'<article class="fun-card">'+(x.image?'<img class="fun-thumb" loading="lazy" src="'+safeUrl(x.image)+'" alt="">':'<div class="fun-archive-icon">⚽</div>')+'<h4>'+esc(x.title||"محتوای فوتبالی")+'</h4><p>'+esc(x.description||"منتخب اختصاصی Football Arena")+'</p><div class="fun-mark"><img src="./logo.svg" alt=""> آرشیو اختصاصی MMD</div></article>').join("")||'<div class="empty clip-empty">مطلبی در این دسته وجود ندارد.</div>';
 }
 const faOldLoadClips=window.loadClips;
 window.loadClips=async function(){renderFunArchive();loadExternalFun(false);if(typeof faOldLoadClips==="function")return faOldLoadClips()};
