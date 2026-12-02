@@ -100,6 +100,6 @@ window.saveProfile=async function(){
   profile=r.data;renderProfile();closeModal();
  }catch(e){if(status)status.textContent=e.message||"ذخیره ناموفق بود.";if(btn)btn.disabled=false}
 };
-document.addEventListener("DOMContentLoaded",()=>{renderGames();loadMediaVideos(false);if(newsItems.length)renderNews();setInterval(()=>loadMediaVideos(true).catch(()=>{}),900000)});
+document.addEventListener("DOMContentLoaded",()=>{renderGames();renderProfile();loadMediaVideos(false);if(newsItems.length)renderNews();setInterval(()=>loadMediaVideos(true).catch(()=>{}),900000)});
 const faOldGo=window.go;
 window.go=function(id){faOldGo(id);if(id==="games")renderGames();if(id==="news")loadMediaVideos(false)};
