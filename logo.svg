@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 280">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b9cff"/><stop offset="1" stop-color="#111e54"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset="1" stop-color="#c78d32"/></linearGradient><filter id="s"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<path d="M128 8 155 28 190 17 205 52 239 70 224 109 242 145 211 174 205 219 166 232 128 270 90 232 51 219 45 174 14 145 32 109 17 70 51 52 66 17 101 28Z" fill="#168bff" opacity=".3" filter="url(#s)"/>
+<path d="M128 12 155 32 190 21 205 56 239 74 224 113 242 149 211 178 205 223 166 236 128 274 90 236 51 223 45 178 14 149 32 113 17 74 51 56 66 21 101 32Z" fill="url(#b)" stroke="url(#g)" stroke-width="7" stroke-linejoin="round"/>
+<path d="M65 91 93 66 117 88 139 58 164 88 191 66 205 99 192 127 64 127Z" fill="#0b1733" stroke="#fff0b0" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="128" cy="111" r="28" fill="#f5f8ff"/><path d="m128 91 15 11-6 18h-18l-6-18Z M101 106l-14 8 5 17 18-1 9-15 M155 106l14 8-5 17-18-1-9-15 M110 137l-2 17 20 10 20-10-2-17" fill="#102b55" stroke="#102b55" stroke-width="3"/>
+<path d="M54 177h148" stroke="#fff0b0" stroke-width="5" stroke-linecap="round"/><text x="128" y="213" fill="#fff" font-family="Arial,sans-serif" font-size="35" font-weight="900" text-anchor="middle" letter-spacing="2">MMD</text><text x="128" y="238" fill="#ffe5a0" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="3">FOOTBALL ARENA</text>
+</svg>
