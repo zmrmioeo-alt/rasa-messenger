@@ -83,3 +83,21 @@ do $$ begin
  if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='fa_messages') then alter publication supabase_realtime add table public.fa_messages; end if;
  if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='fa_room_members') then alter publication supabase_realtime add table public.fa_room_members; end if;
 end $$;
+-- Football Arena profile media and extended profile fields
+alter table public.fa_profiles
+  add column if not exists bio text not null default '',
+  add column if not exists cover_url text,
+  add column if not exists position text not null default '';
+insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
+values ('fa-profile-media','fa-profile-media',true,5242880,array['image/jpeg','image/png','image/webp','image/gif'])
+on conflict (id) do update set public=true,file_size_limit=5242880,allowed_mime_types=array['image/jpeg','image/png','image/webp','image/gif'];
+drop policy if exists "fa_profile_media_upload_own" on storage.objects;
+create policy "fa_profile_media_upload_own" on storage.objects for insert to authenticated
+with check (bucket_id='fa-profile-media' and (storage.foldername(name))[1]=(select auth.uid())::text);
+drop policy if exists "fa_profile_media_update_own" on storage.objects;
+create policy "fa_profile_media_update_own" on storage.objects for update to authenticated
+using (bucket_id='fa-profile-media' and (storage.foldername(name))[1]=(select auth.uid())::text)
+with check (bucket_id='fa-profile-media' and (storage.foldername(name))[1]=(select auth.uid())::text);
+drop policy if exists "fa_profile_media_delete_own" on storage.objects;
+create policy "fa_profile_media_delete_own" on storage.objects for delete to authenticated
+using (bucket_id='fa-profile-media' and (storage.foldername(name))[1]=(select auth.uid())::text);
