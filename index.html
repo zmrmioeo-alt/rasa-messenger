@@ -107,4 +107,4 @@ loadNews(false).catch(e=>{console.error(e);document.getElementById("newsList").i
 loadStandings("eng.1").catch(e=>{console.error(e);document.getElementById("leagueTable").innerHTML='<div class="empty">جدول فعلاً در دسترس نیست.</div>';document.getElementById("homeTable").innerHTML='<div class="empty">جدول فعلاً در دسترس نیست.</div>';});
 setInterval(()=>loadNews(true).catch(()=>{}),900000);setInterval(()=>loadFixtures(selectedDate).catch(()=>{}),1800000);
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script><script src="./fun-archive.js" defer></script><script src="./fun.js" defer></script></body></html>
+</script><script src="./fun-archive.js" defer></script><script src="./fun.js" defer></script><script src="./fun-feed.js" defer></script></body></html>
