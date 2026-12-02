@@ -47,4 +47,37 @@
  window.addEventListener("online",()=>toast("اتصال اینترنت برگشت؛ می‌تونی ادامه بدی."));
  window.addEventListener("offline",()=>toast("اینترنت قطع شد؛ بعضی بخش‌ها موقتاً کار نمی‌کنند."));
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
+ // Secure clip moderation: only trusted app_metadata.role=admin accounts see controls.
+ function faIsAdmin(){return typeof user!=="undefined"&&!!user&&user.app_metadata?.role==="admin"}
+ async function faLoadAdminClips(){
+  const feed=$("#clipFeed");if(!feed)return;
+  let panel=$("#faAdminPanel");
+  if(!faIsAdmin()){panel?.remove();return}
+  if(!panel){panel=document.createElement("section");panel.id="faAdminPanel";panel.className="fa-admin-panel";feed.insertAdjacentElement("beforebegin",panel)}
+  panel.innerHTML='<div class="fa-admin-head"><span><b>🛡️ پنل مدیریت کلیپ‌ها</b><small>ارسال‌های منتظر بررسی</small></span><button class="chip" id="faAdminRefresh">⟳ تازه‌سازی</button></div><div class="fa-admin-list"><div class="empty">در حال دریافت ارسال‌ها…</div></div>';
+  $("#faAdminRefresh",panel)?.addEventListener("click",faLoadAdminClips);
+  if(!sb){$(".fa-admin-list",panel).innerHTML='<div class="empty">اتصال پایگاه داده آماده نیست.</div>';return}
+  const r=await sb.from("fa_clips").select("id,user_id,title,description,category,created_at").eq("status","pending").order("created_at",{ascending:false}).limit(40);
+  if(r.error){$(".fa-admin-list",panel).innerHTML='<div class="empty">دریافت ارسال‌ها ناموفق بود: '+esc(r.error.message)+'</div>';return}
+  const rows=r.data||[];
+  $(".fa-admin-list",panel).innerHTML=rows.length?rows.map(x=>'<article class="fa-admin-item"><div><b>'+esc(x.title)+'</b><p>'+esc(x.description||"بدون توضیح")+'</p><small>'+esc(x.category)+' • '+faDate(new Date(x.created_at),{month:"short",day:"numeric"})+' • '+esc(x.user_id.slice(0,8))+'</small></div><div class="fa-admin-actions"><button class="fa-admin-approve" data-approve="'+esc(x.id)+'">✓ انتشار</button><button class="fa-admin-reject" data-reject="'+esc(x.id)+'">رد</button></div></article>').join(""):'<div class="empty">🎉 هیچ کلیپی در صف بررسی نیست.</div>';
+  panel.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",()=>faSetClipStatus(b.dataset.approve,"approved")));
+  panel.querySelectorAll("[data-reject]").forEach(b=>b.addEventListener("click",()=>faSetClipStatus(b.dataset.reject,"rejected")));
+ }
+ async function faSetClipStatus(id,status){
+  if(!faIsAdmin()||!sb){toast("دسترسی مدیر تأیید نشد.");return}
+  const r=await sb.from("fa_clips").update({status}).eq("id",id).select("id").maybeSingle();
+  if(r.error){toast("ثبت تغییر ناموفق بود: "+r.error.message);return}
+  if(!r.data){toast("مجوز تغییر این کلیپ وجود ندارد.");return}
+  toast(status==="approved"?"کلیپ منتشر شد ⚽":"کلیپ رد شد.");
+  const oldLoad=window.faBaseLoadClips;
+  if(typeof oldLoad==="function")await oldLoad();
+  await faLoadAdminClips();
+ }
+ const faPreviousLoadClips=window.loadClips;
+ window.faBaseLoadClips=faPreviousLoadClips;
+ if(typeof faPreviousLoadClips==="function")window.loadClips=async function(){await faPreviousLoadClips();await faLoadAdminClips()};
+ window.renderAdminClipPanel=faLoadAdminClips;
+ window.addEventListener("focus",()=>{if($("#fun")?.classList.contains("active"))faLoadAdminClips()});
+
 })();
