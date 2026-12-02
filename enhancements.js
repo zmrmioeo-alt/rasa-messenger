@@ -161,3 +161,59 @@ window.go=function(id){faOldGo(id);if(id==="games")renderGames();if(id==="news")
  window.addEventListener("pageshow",()=>window.renderGames());
  document.addEventListener("click",e=>{const tab=e.target.closest(".tab");if(tab)setTimeout(()=>tab.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"}),20)});
 })();
+
+// ===== More verified feeds, search, and complete theme palettes =====
+(function(){
+ const extraFeeds=[
+  {cat:"world",label:"لیگ قهرمانان اروپا",q:"UEFA Champions League football latest news"},
+  {cat:"world",label:"لیگ برتر انگلیس",q:"Premier League football latest news"},
+  {cat:"world",label:"لالیگا",q:"La Liga football latest news"},
+  {cat:"transfer",label:"بازار نقل‌وانتقالات",q:"football transfer news latest"},
+  {cat:"iran",label:"تیم ملی و فوتبال ایران",q:"تیم ملی ایران فوتبال اخبار لیگ برتر"},
+  {cat:"world",label:"فیفا و فوتبال جهان",q:"FIFA football latest news"}
+ ];
+ let searchText="";
+ const originalRender=window.renderNews;
+ window.renderNews=function(){
+  if(typeof originalRender!=="function")return;
+  const previous=newsItems;
+  if(searchText)newsItems=previous.filter(x=>(x.title||"").toLowerCase().includes(searchText)||(x.label||"").toLowerCase().includes(searchText)||(x.content||"").toLowerCase().includes(searchText));
+  originalRender();
+  newsItems=previous;
+ };
+ async function loadExtraNews(){
+  const status=document.getElementById("newsExtraStatus");
+  try{
+   const batches=await Promise.all(extraFeeds.map(async f=>{
+    try{
+     const rss="https://news.google.com/rss/search?q="+encodeURIComponent(f.q)+"&hl=fa&gl=IR&ceid=IR:fa";
+     const response=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss));
+     if(!response.ok)throw Error("feed");
+     const data=await response.json();
+     return (data.items||[]).slice(0,7).map(x=>({
+      cat:f.cat,label:f.label,title:x.title||f.label,link:x.link,date:x.pubDate||"",
+      image:x.thumbnail||x.enclosure?.link||"",content:x.content||x.description||""
+     })).filter(x=>x.link);
+    }catch(_){return []}
+   }));
+   const seen=new Set(newsItems.map(x=>x.link));
+   const merged=newsItems.concat(batches.flat().filter(x=>{if(seen.has(x.link))return false;seen.add(x.link);return true}));
+   merged.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+   if(merged.length>newsItems.length){newsItems=merged.slice(0,70);try{localStorage.setItem("fa_news_cache_v3",JSON.stringify({time:Date.now(),items:newsItems}))}catch(_){}window.renderNews();}
+   const s=document.getElementById("newsExtraStatus");if(s)s.textContent=newsItems.length+" خبر و گزارش از خوراک‌های عمومی";
+  }catch(_){const s=document.getElementById("newsExtraStatus");if(s)s.textContent="فعلاً خبر بیشتری از منابع دریافت نشد."}
+ }
+ window.loadExtraNews=loadExtraNews;
+ function installSearch(){
+  const input=document.getElementById("newsSearch");
+  if(input&&!input.dataset.ready){input.dataset.ready="1";input.addEventListener("input",()=>{searchText=input.value.trim().toLowerCase();window.renderNews()})}
+  const list=document.getElementById("newsList");
+  if(list&&!document.getElementById("newsExtraStatus")){const p=document.createElement("div");p.id="newsExtraStatus";p.className="muted";p.style.marginBottom="10px";p.textContent="در حال تکمیل آرشیو خبرها…";list.parentNode.insertBefore(p,list)}
+ }
+ const css=document.createElement("style");
+ css.textContent='html[data-fa-theme="light"] .panel,html[data-fa-theme="light"] .q,html[data-fa-theme="light"] .tabs,html[data-fa-theme="light"] .modalcard,html[data-fa-theme="light"] .game-card,html[data-fa-theme="light"] .fun-card,html[data-fa-theme="light"] .media-news-card,html[data-fa-theme="light"] .media-video-card,html[data-fa-theme="light"] .room,html[data-fa-theme="light"] .match{background:#fff!important;color:#14243a!important;border-color:#c5d5e8!important}html[data-fa-theme="light"] .muted,html[data-fa-theme="light"] .hint,html[data-fa-theme="light"] .media-news-copy small,html[data-fa-theme="light"] .media-video-copy small{color:#52657e!important}html[data-fa-theme="light"] .field,html[data-fa-theme="light"] .sendrow input{background:#f5f8fc!important;color:#14243a!important;border-color:#c5d5e8!important}html[data-fa-theme="emerald"] .panel,html[data-fa-theme="emerald"] .q,html[data-fa-theme="emerald"] .game-card,html[data-fa-theme="emerald"] .fun-card{background:linear-gradient(145deg,#103526,#071b13)!important;border-color:#286b4d!important}html[data-fa-theme="crimson"] .panel,html[data-fa-theme="crimson"] .q,html[data-fa-theme="crimson"] .game-card,html[data-fa-theme="crimson"] .fun-card{background:linear-gradient(145deg,#351322,#1a0b12)!important;border-color:#73334c!important}';
+ document.head.appendChild(css);
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{installSearch();setTimeout(loadExtraNews,1800)},{once:true});
+ else{installSearch();setTimeout(loadExtraNews,1800)}
+ document.addEventListener("click",e=>{if(e.target.closest("#newsFilters .chip"))setTimeout(()=>window.renderNews(),0)});
+})();
