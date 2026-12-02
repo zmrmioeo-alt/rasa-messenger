@@ -150,6 +150,7 @@ window.go=function(id){faOldGo(id);if(id==="games")renderGames();if(id==="news")
  window.faExtractImage=function(x){
   const found=typeof originalExtract==="function"?originalExtract(x):"";
   if(found)return found;
+  if(x&& (x.thumbnail||x.enclosure?.link||x.image))return x.thumbnail||x.enclosure?.link||x.image;
   try{const id=window.faYoutubeId&&window.faYoutubeId(x.link);if(id)return "https://i.ytimg.com/vi/"+encodeURIComponent(id)+"/hqdefault.jpg"}catch(e){}
   return "";
  };
