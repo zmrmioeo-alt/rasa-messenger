@@ -46,7 +46,9 @@ jobs:
         run: node --check fun-feed.js
       - name: Validate enhancements module
         run: node --check enhancements.js
-      - name: Validate stadium experience module\n        run: node --check experience.js\n      - name: Upload artifact
+      - name: Validate stadium experience module
+        run: node --check experience.js
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
