@@ -42,6 +42,8 @@ jobs:
         run: node --check fun.js
       - name: Validate curated archive module
         run: node --check fun-archive.js
+      - name: Validate live discovery module
+        run: node --check fun-feed.js
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
