@@ -24,7 +24,8 @@ window.loadMediaVideos=async function(force){
 };
 function renderMediaVideos(){
  const root=document.getElementById("mediaVideoFeed");if(!root)return;
- root.innerHTML=faMediaVideos.map(x=>{const id=faYoutubeId(x.link);return '<article class="media-video-card">'+(id?'<div class="media-player"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?rel=0" title="'+esc(x.title)+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe></div>':(x.thumbnail?'<img class="media-news-image" loading="lazy" src="'+safeUrl(x.thumbnail)+'" alt="">':''))+'<div class="media-video-copy"><b>'+esc(x.title)+'</b><small>'+esc(x.label)+'</small><a href="'+safeUrl(x.link)+'" target="_blank" rel="noopener">منبع ویدئو ↗</a></div></article>'}).join("")||'<div class="empty">ویدئویی برای نمایش پیدا نشد.</div>';
+ root.innerHTML=faMediaVideos.map(x=>{const id=faYoutubeId(x.link),thumb=x.thumbnail||(id?"https://i.ytimg.com/vi/"+encodeURIComponent(id)+"/hqdefault.jpg":"");const poster=thumb?'<button class="fa-video-poster" data-video="'+esc(safeUrl(x.link))+'" data-title="'+esc(x.title)+'"><img class="media-news-image" loading="lazy" src="'+safeUrl(thumb)+'" alt="'+esc(x.title)+'"><span class="fa-video-play">▶ پخش ویدئو</span></button>':'<div class="media-news-fallback">⚽</div>';return '<article class="media-video-card">'+poster+'<div class="media-video-copy"><b>'+esc(x.title)+'</b><small>'+esc(x.label)+'</small><a href="'+safeUrl(x.link)+'" target="_blank" rel="noopener">منبع ویدئو ↗</a></div></article>'}).join("")||'<div class="empty">ویدئویی برای نمایش پیدا نشد.</div>';
+ root.querySelectorAll("[data-video]").forEach(b=>b.addEventListener("click",()=>faOpenExternal(b.dataset.video,b.dataset.title)));
 }
 const FA_GAMES=[
  {id:"penalty",title:"ضربه پنالتی",desc:"پنج ضربه بزن و دروازه‌بان را فریب بده.",emoji:"🥅",tag:"مهارتی"},
