@@ -141,8 +141,8 @@ window.go=function(id){faOldGo(id);if(id==="games")renderGames();if(id==="news")
  if(typeof originalAuth==="function"){
   window.authAction=async function(mode){
    const status=document.getElementById("authStatus");
-   if(!window.sb){if(status)status.textContent="در حال اتصال به سرویس حساب…";try{await window.initSupabase()}catch(e){}}
-   if(!window.sb){if(status)status.textContent="سرویس حساب متصل نشد. اینترنت را بررسی و صفحه را تازه‌سازی کن.";return}
+   if(!sb){if(status)status.textContent="در حال اتصال به سرویس حساب…";try{await initSupabase()}catch(e){}}
+   if(!sb){if(status)status.textContent="سرویس حساب متصل نشد. اینترنت را بررسی و صفحه را تازه‌سازی کن.";return}
    return originalAuth(mode);
   };
  }
