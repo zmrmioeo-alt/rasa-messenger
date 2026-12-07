@@ -136,3 +136,8 @@ body.fa-ready #faSpotlight{opacity:1}
 }
 @media(max-width:390px){.tab{font-size:7px}.actions .ib:first-child{display:none}.hero h2{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.fa-reveal{opacity:1;transform:none}#faSpotlight{display:none}}
+
+button{position:relative;overflow:hidden}
+.fa-click-flash{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;background:#dfffba66;box-shadow:0 0 0 0 #dfffba55;transform:translate(-50%,-50%);animation:faClickFlash .6s ease-out forwards}
+@keyframes faClickFlash{to{width:180px;height:180px;opacity:0;box-shadow:0 0 0 20px #dfffba00}}
+.fa-motion-off *,html.fa-motion-off *:before,html.fa-motion-off *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
