@@ -1,0 +1,48 @@
+/* FAN ZONE — predictions and friendly competition */
+.fa-fan-page{padding-bottom:30px}
+.fa-fan-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;padding:clamp(22px,4vw,38px);border:1px solid #b7f36b40;border-radius:26px;background:radial-gradient(circle at 85% 50%,#b7f36b18,transparent 32%),linear-gradient(120deg,#101b14,#1c2b1d 60%,#111713);box-shadow:0 20px 60px #0005}
+.fa-fan-kicker{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--fa-accent,#b7f36b)}
+.fa-fan-hero h2{font-size:clamp(25px,4vw,40px);margin:10px 0}
+.fa-fan-hero p{font-size:12px;line-height:2;color:#bdcbb9;max-width:560px;margin:0}
+.fa-fan-ball{font-size:clamp(58px,10vw,100px);filter:drop-shadow(0 10px 25px #b7f36b33);animation:faFanFloat 4s ease-in-out infinite}
+@keyframes faFanFloat{50%{transform:translateY(-9px) rotate(7deg)}}
+.fa-fan-rules{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;padding:14px 16px;border:1px solid #394a36;border-radius:16px;background:#131e16;font-size:11px}
+.fa-fan-rules b{color:#d5f5ad}.fa-fan-rules span{padding:7px 10px;border-radius:20px;background:#202e20;color:#d9e8d1}.fa-fan-rules small{width:100%;color:#96a795}
+.fa-fan-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.fa-fan-stats>div{padding:17px;border-radius:17px;border:1px solid #384936;background:linear-gradient(145deg,#1b291d,#111913);text-align:center}
+.fa-fan-stats b{display:block;font-size:25px;color:#c9f49a}.fa-fan-stats small{font-size:10px;color:#9eae9d}
+.fa-fan-tabs{display:flex;gap:8px;overflow:auto;padding:3px 1px 12px}
+.fa-fan-tabs button{white-space:nowrap;border:1px solid #3b4d38;border-radius:30px;padding:10px 15px;background:#162219;color:#c7d4c2;font-size:11px}
+.fa-fan-tabs button.active{background:#c5ed8e;color:#172014;border-color:#c5ed8e;font-weight:900}
+.fa-fan-content{min-height:180px;padding:16px;border:1px solid #334333;border-radius:20px;background:linear-gradient(145deg,#151f18,#0d140f)}
+.fa-badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.fa-badge-row span{padding:8px 11px;border-radius:20px;background:#293b25;border:1px solid #708a4c;color:#e0f6c7;font-size:10px}
+.fa-prediction-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 10px;border-bottom:1px solid #29382c}
+.fa-prediction-row:last-child{border-bottom:0}.fa-prediction-row>div{display:grid;gap:5px;min-width:0}
+.fa-prediction-row small,.fa-prediction-row span{font-size:10px;color:#9eae9d}.fa-prediction-row b{font-size:12px;line-height:1.8}.fa-prediction-row b i{font-size:9px;color:#9cae98;font-style:normal}.fa-prediction-row>strong{font-size:14px;color:#a6b69f;white-space:nowrap}.fa-prediction-row>strong.earned{color:#c6f38d}
+.fa-leader-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.fa-leader-head b{font-size:14px}.fa-leader-head small{font-size:10px;color:#96a795}
+.fa-leader-row{display:flex;align-items:center;gap:10px;padding:11px 8px;border-bottom:1px solid #29382c}.fa-leader-row.is-me{background:#b7f36b12;border-radius:12px;border:1px solid #b7f36b40}
+.fa-rank{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#253324;color:#c7ee9a;font-size:11px}
+.fa-leader-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#c8ed93,#557443);color:#152014;font-weight:900}
+.fa-leader-name{flex:1;min-width:0;display:grid;gap:4px}.fa-leader-name b{font-size:12px}.fa-leader-name small{font-size:9px;color:#95a494}.fa-leader-row>strong{font-size:13px;color:#c6f18d;white-space:nowrap}.fa-leader-row>strong small{font-size:9px;font-weight:400}
+.fa-team-rival{padding:13px 8px;border-bottom:1px solid #29382c}.fa-team-rival>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:12px}.fa-team-rival strong{color:#c6f18d}.fa-team-rival small{font-size:9px;color:#95a494}
+.fa-team-bar,.fa-challenge-track{height:9px;border-radius:20px;background:#2a392c;overflow:hidden;margin:9px 0}.fa-team-bar i,.fa-challenge-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#7fae4e,#d0f49c);transition:width .8s ease}
+.fa-week-challenge{padding:16px;border-radius:16px;background:radial-gradient(circle at 90% 0%,#b7f36b20,transparent 35%),#1a281b}.fa-week-challenge>span{font-size:9px;letter-spacing:2px;color:#c5ed91}.fa-week-challenge h3{margin:8px 0;font-size:20px}.fa-week-challenge p{font-size:11px;color:#a7b5a4;line-height:2}
+.fa-fan-admin{margin-top:16px;padding:16px;border:1px dashed #b7f36b66;border-radius:17px;background:#172218}.fa-fan-admin> b{font-size:13px}.fa-admin-match{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #334233;font-size:11px}.fa-admin-match button{padding:8px 12px;border-radius:10px;background:#c5ed8e;color:#172014;font-weight:800;font-size:10px}
+.fa-profile-points{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:15px auto 0;padding:12px;border-radius:14px;background:#b7f36b12;border:1px solid #b7f36b35}.fa-profile-points b{font-size:12px;color:#d7f3b8}.fa-profile-points button{background:transparent;color:#c6f18d;font-size:11px}
+.fa-predict-action{display:flex;align-items:center;justify-content:center;gap:9px;margin:-3px 0 12px}
+.fa-predict-btn{padding:8px 14px;border:1px solid #b7f36b66;border-radius:30px;background:#b7f36b18;color:#d9f6b6;font-size:10px;font-weight:800}
+.fa-predict-btn:hover{background:#b7f36b;color:#142010;transform:translateY(-2px)}
+.fa-predict-action small{font-size:9px;color:#91a08e}
+.fa-predict-modal{display:grid;gap:12px}.fa-predict-modal>.muted{text-align:center}
+.fa-predict-teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;padding:15px 7px;border-radius:14px;background:#1a281c}
+.fa-predict-teams b{font-size:12px}.fa-predict-teams span{font-size:10px;color:#a6bd92}
+.fa-score-inputs{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0}
+.fa-score-inputs label{display:grid;gap:7px;text-align:center;font-size:10px;color:#a8b7a3;min-width:0;flex:1}
+.fa-score-inputs input{width:100%;max-width:110px;margin:auto;text-align:center;font-size:22px;font-weight:900;padding:10px!important}
+.fa-score-inputs strong{font-size:20px;color:#c8f49a}
+@media(min-width:900px){.fa-fan-content{padding:22px}.fa-fan-rules{gap:14px}}
+@media(max-width:600px){.fa-fan-hero{padding:21px}.fa-fan-ball{opacity:.55}.fa-fan-rules{gap:7px}.fa-fan-stats{gap:7px}.fa-fan-stats>div{padding:13px 5px}.fa-fan-stats b{font-size:20px}.fa-fan-content{padding:11px}.fa-leader-head{align-items:flex-start;flex-direction:column}.fa-prediction-row{gap:8px}.fa-fan-admin{padding:12px}}
+@media(prefers-reduced-motion:reduce){.fa-fan-ball{animation:none}.fa-team-bar i,.fa-challenge-track i{transition:none}}
+/* Keep the added destination usable on narrow screens. */
+.tabs{width:min(850px,calc(100% - 22px));overflow-x:auto;justify-content:flex-start;gap:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}.tabs .tab{flex:0 0 66px}
