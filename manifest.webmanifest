@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#050b18",
-  "theme_color": "#07152f",
+  "background_color":"#070b0b",
+  "theme_color":"#070b0b",
   "description": "مرجع فوتبالی فارسی؛ اخبار، مسابقات، جدول‌ها و جامعه هواداران",
   "icons": [
     {
