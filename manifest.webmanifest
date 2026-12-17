@@ -1,20 +1,13 @@
 {
-  "name": "Football Arena | MMD",
-  "short_name": "Football Arena",
-  "lang": "fa",
-  "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color":"#070b0b",
-  "theme_color":"#070b0b",
-  "description": "مرجع فوتبالی فارسی؛ اخبار، مسابقات، جدول‌ها و جامعه هواداران",
-  "icons": [
-    {
-      "src": "./logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "name":"حکمت لقمان | جامعه دانایی و نیکوکاری",
+  "short_name":"حکمت لقمان",
+  "lang":"fa",
+  "dir":"rtl",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#071b18",
+  "theme_color":"#092b25",
+  "description":"یادگیری، گفت‌وگو، انجمن‌های مردمی و فعالیت‌های داوطلبانه",
+  "icons":[{"src":"./logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
